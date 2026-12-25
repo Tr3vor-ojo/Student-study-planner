@@ -3,7 +3,7 @@ class Assignment:
         self.title = title
         self.course = course
         self.due_date = due_date
-        self.priority = priority.upper()
+        self.priority = str(priority).upper()
         self.completed_status = completed_status
 
     def to_dict(self):
