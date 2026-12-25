@@ -14,7 +14,6 @@ class Calendar:
         return schedule
 
     def view_calendar(self):
-        """Console version retained for anyone still using the terminal interface."""
         schedule = self.build_schedule()
         for day, courses in schedule.items():
             if courses:
