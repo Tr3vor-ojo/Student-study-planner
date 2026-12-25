@@ -1,36 +1,23 @@
 class Calendar:
+    DAYS = ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
+
     def __init__(self, classes):
         self.classes = classes
 
     def build_schedule(self):
-        schedule = {
-            'MON': [],
-            'TUE': [],
-            'WED': [],
-            'THU': [],
-            'FRI': [],
-            'SAT': [],
-            'SUN': []
-        }
-
-        for c in self.classes.class_list:
-            for day in c.days.split(','):
+        schedule = {day: [] for day in self.DAYS}
+        for course in self.classes.class_list:
+            for day in course.days.split(","):
                 day = day.strip().upper()
                 if day in schedule:
-                    schedule[day].append(c)
-                else:
-                    print(f"Invalid day: {day}")
-
+                    schedule[day].append(course)
         return schedule
 
-    
     def view_calendar(self):
+        """Console version retained for anyone still using the terminal interface."""
         schedule = self.build_schedule()
-        for day in schedule:
-            if schedule[day]:
-                print(f'\n{day}')
-
-                for c in schedule[day]:
-                    print(f"{c.course_name} ({c.time})")
-
-        input("\nPress Enter to go back to the main menu...")
+        for day, courses in schedule.items():
+            if courses:
+                print(f"\\n{day}")
+                for course in courses:
+                    print(f"{course.course_name} ({course.time})")
